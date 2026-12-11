@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>予備試験ドリル</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#e5e7eb;background:#0f172a}*{box-sizing:border-box}body{margin:0;min-height:100vh}.app{max-width:480px;min-height:100vh;margin:auto;background:#111827;box-shadow:0 0 40px #0005}.top{position:sticky;top:0;z:2;padding:16px 18px;background:#111827eF;border-bottom:1px solid #334155}.top h1{margin:0;font-size18px}.main{padding:16px 16px 88px}.card{background:#1e293b;border:1px solid #334155;border-radius18px;padding18px;margin-bottom12px}.subject{display:flex;justify-content:space-between;width:100%;border:0;border-radius14px;padding14px;margin:6px 0;background:#1e293b;color:#e5e7eb;text-align:left}.subject:active{transform:scale(.98)}.tag{font-size12px;color:#a5b4fc}.question{font-size19px;font-weight800;line-height1.7}.answer{margin-top14px;padding14px;border-radius14px;background:#334155;display:none}.answer.show{display:block}.actions{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(480px,100%);display:flex;gap8px;padding12px 16px calc(12px + env(safe-area-inset-bottom));background:#111827eF;border-top:1px solid #334155}.btn{flex:1;border:0;border-radius14px;padding16px;color:white;font-weight800;font-size15px}.indigo{background:#6366f1}.green{background:#10b981}.amber{background:#f59e0b}.red{background:#f43f5e}.dark{background:#334155}.center{text-align:center}.hidden{display:none}.progress{height5px;background:#334155;border-radius8px;overflow:hidden;margin-bottom12px}.progress i{display:block;height100%;background:#6366f1}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap8px}.mode{border:1px solid #334155;background:#1e293b;color:#e5e7eb;border-radius14px;padding12px 6px}.mode.on{background:#6366f1;border-color:#6366f1}.choice{display:block;width100%;text-align:left;margin8px 0;padding12px;border:1px solid #475569;border-radius12px;background:#1e293b;color:#e5e7eb}.choice.correct{border-color:#10b981;background:#064e3b}.choice.wrong{border-color:#f43f5e;background:#4c1d24}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap8px}.stat{text-align:center;padding12px;border-radius14px;background:#1e293b}.stat b{display:block;font-size22px}.nav{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:#111827;border-top:1px solid #334155;height64px}.nav button{border:0;background:none;color:#94a3b8}.nav button.on{color:#818cf8}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><h1 id="title">予備試験ドリル</h1></header>
+<main id="main" class="main"></main>
+<nav id="nav" class="nav">
+<button class="on" data-view="home">ホーム</button><button data-view="subjects">科目</button><button data-view="stats">成績</button>
+</nav>
+</div>
+<script>
+const subjects=[
+{name:'民法',short:'民法',fields:['総則','物権','債権総論','債権各論','親族・相続']},
+{name:'商法（会社法）',short:'会社法',fields:['設立','株式','機関','組織再編']},
+{name:'民事訴訟法',short:'民訴',fields:['訴訟要件','審理','証拠','判決']},
+{name:'刑法',short:'刑法',fields:['総論','違法性・責任','共犯・罪数','各論']},
+{name:'刑事訴訟法',short:'刑訴',fields:['捜査','公判','証拠法','取調べ']},
+{name:'憲法',short:'憲法',fields:['人権総論','精神的自由','社会権','統治']},
+{name:'行政法',short:'行政法',fields:['行政行為','行政手続','行政訴訟','国家賠償']}
+];
+const questions=[
+{id:'m1',subject:'民法',field:'総則',type:'article',q:'公序良俗に反する法律行為の効力と条文は？',a:'民法90条。無効。'},
+{id:'m2',subject:'民法',field:'総則',type:'ox',q:'通謀虚偽表示の無効は善意の第三者に対抗できない。',a:true,e:'民法94条2項は「善意の第三者」とのみ規定する。'},
+{id:'m3',subject:'民法',field:'物権',type:'ox',q:'占有改定でも民法192条の即時取得が成立する。',a:false,e:'占有改定では外観上の占有移転がないため即時取得は成立しない。'},
+{id:'m4',subject:'民法',field:'債権総論',type:'choice',q:'債権者代位権の根拠条文はどれか。',c:['民法415条','民法423条','民法424条','民法541条'],a:1,e:'債権者代位権は民法423条。'},
+{id:'m5',subject:'民法',field:'債権各論',type:'article',q:'契約解除の催告解除と条文は？',a:'民法541条。相当期間を定めて履行を催告し、期間内に履行しない場合に解除できる。'},
+{id:'k1',subject:'商法（会社法）',field:'株式',type:'article',q:'株主平等の原則の条文は？',a:'会社法109条1項。株式の内容及び数に応じて平等に扱う。'},
+{id:'k2',subject:'商法（会社法）',field:'機関',type:'choice',q:'株主総会の普通決議の原則的要件はどれか。',c:['議決権過半数の出席・過半数賛成','議決権過半数の出席・3分の2以上','全議決権の出席・過半数','全議決権の出席・全員賛成'],a:0,e:'会社法309条1項。'},
+{id:'k3',subject:'商法（会社法）',field:'機関',type:'ox',q:'特別利害関係を有する取締役は取締役会の議決に加わることができない。',a:true,e:'会社法369条2項。'},
+{id:'k4',subject:'商法（会社法）',field:'機関',type:'article',q:'取締役の善管注意義務・忠実義務の根拠は？',a:'善管注意義務は会社法330条・民法644条、忠実義務は会社法355条。'},
+{id:'k5',subject:'商法（会社法）',field:'組織再編',type:'article',q:'株主代表訴訟の根拠条文は？',a:'会社法847条。'},
+{id:'s1',subject:'民事訴訟法',field:'証拠',type:'article',q:'民事訴訟の証明責任の原則は？',a:'主張責任に基づき、その主張事実の存否を経験則・論理則により判断する。'},
+{id:'r1',subject:'刑法',field:'違法性・責任',type:'article',q:'正当防衛の条文は？',a:'刑法36条1項。急迫不正の侵害に対するやむを得ざる行為。'},
+{id:'j1',subject:'刑事訴訟法',field:'証拠法',type:'ox',q:'自白について任意性が争われる場合、その要否は裁判所が判断する。',a:true,e:'自白の任意性は裁判所が判断する。'},
+{id:'c1',subject:'憲法',field:'人権総論',type:'article',q:'国民の基本的人権は個人の尊重に由来する旨の条文は？',a:'日本国憲法13条。'},
+{id:'a1',subject:'行政法',field:'行政行為',type:'article',q:'行政行為の取消訴訟の出訴期間は原則何か？',a:'行政事件訴訟法14条。原則として処分があったことを知った日の翌日から起算して6か月。'}
+];
+let view='home',subject='民法',type='article',index=0,score={ok:0,wrong:0};
+let session=[];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'})[c])}
+function nav(v){view=v;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));render()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>nav(b.dataset.view));
+function render(){const m=document.getElementById('main');document.getElementById('title').textContent=view==='study'?subject+'｜ドリル':view==='subjects'?'科目一覧':view==='stats'?'成績':'予備試験ドリル';
+ if(view==='home'){m.innerHTML=`<div class="card"><div class="tag">今日の学習</div><h2 style="margin8px 0">条文想起・短答ドリル</h2><p style="color:#94a3b8">7科目の試験対策をスマートに。進捗はこのブラウザに保存されます。</p><button class="btn indigo" style="width100%;margin-top8px" onclick="start('民法','article')">民法から始める</button></div>`+subjects.map(s=>`<button class="subject" onclick="openSubject('${s.name}')"><b>${s.name}</b><span class="tag">選択</span></button>`).join('');}
+ else if(view==='subjects'){m.innerHTML=subjects.map(s=>`<button class="subject" onclick="openSubject('${s.name}')"><b>${s.name}</b><span class="tag">${questions.filter(q=>q.subject===s.name).length}問収録</span></button>`).join('');}
+ else if(view==='stats'){m.innerHTML=`<div class="stats"><div class="stat"><span>正解</span><b style="color:#34d399">${score.ok}</b></div><div class="stat"><span>不正解</span><b style="color:#fb7185">${score.wrong}</b></div><div class="stat"><span>正答率</span><b>${score.ok+score.wrong?Math.round(score.ok/(score.ok+score.wrong)*100):0}%</b></div></div>`;}
+ else if(view==='setup'){const s=subjects.find(x=>x.name===subject);m.innerHTML=`<div class="card"><div class="tag">科目</div><h2>${subject}</h2><div class="modes"><button class="mode ${type==='article'?'on':''}" onclick="type='article';render()">条文想起</button><button class="mode ${type==='ox'?'on':''}" onclick="type='ox';render()">○×</button><button class="mode ${type==='choice'?'on':''}" onclick="type='choice';render()">4択</button></div></div><button class="btn indigo" style="width100%" onclick="start('${subject}',type)">この設定でスタート</button>`;}
+ else if(view==='study'){const q=session[index];if(!q){finish();return}let body=`<div class="progress"><i style="width:${session.length?(index/session.length*100):0}%"></i></div><div class="card"><div class="tag">${esc(q.field)}・${q.type==='article'?'条文想起':q.type==='ox'?'○×':'4択'}</div><div class="question">${esc(q.q)}</div><div id="answer" class="answer ${state?'show':''}">${q.type==='choice'?`正解：${esc(q.c[q.a])}<br>`:''}${esc(q.e||q.a)}</div></div>`;if(q.type==='choice'&&state){body+=`<div class="card">`+q.c.map((c,i)=>`<button class="choice ${i===q.a?'correct':(i===choice?'wrong':'')}" disabled>${esc(c)}</button>`).join('')+`</div>`}m.innerHTML=body;renderActions(q)}
+}
+let state=false,choice=-1;
+function openSubject(s){subject=s;view='setup';type='article';render()}
+function start(s,t){subject=s||subject;type=t||type;session=questions.filter(q=>q.subject===subject&&(t==='all'||q.type===type));if(!session.length){session=questions.filter(q=>q.subject===subject)}index=0;state=false;choice=-1;view='study';render()}
+function reveal(){state=true;render()}
+function ox(v){const q=session[index];state=true;if(v===q.a){score.ok++}else{score.wrong++}localStorage.setItem('drillScore',JSON.stringify(score));render()}
+function choose(i){const q=session[index];choice=i;state=true;if(i===q.a){score.ok++}else{score.wrong++}localStorage.setItem('drillScore',JSON.stringify(score));render()}
+function judge(v){if(v==='ok')score.ok++;else score.wrong++;localStorage.setItem('drillScore',JSON.stringify(score));next()}
+function next(){index++;state=false;choice=-1;if(index>=session.length){view='stats';render()}else render()}
+function finish(){view='stats';render()}
+function renderActions(q){const old=document.querySelector('.actions');if(old)old.remove();const a=document.createElement('div');a.className='actions';if(view!=='study')return;
+ if(!state&&q.type==='article')a.innerHTML=`<button class="btn indigo" onclick="reveal()">解答を見る</button>`;
+ else if(!state&&q.type==='ox')a.innerHTML=`<button class="btn green" onclick="ox(true)">○ 正しい</button><button class="btn red" onclick="ox(false)">× 誤り</button>`;
+ else if(!state&&q.type==='choice')a.innerHTML=`<span style="width100%;text-align:center;color:#94a3b8">選択肢をタップ</span>`;
+ else if(q.type==='article')a.innerHTML=`<button class="btn red" onclick="judge('wrong')">×忘れた</button><button class="btn amber" onclick="judge('vague')">△あやふや</button><button class="btn green" onclick="judge('ok')">○即答</button>`;
+ else a.innerHTML=`<button class="btn indigo" onclick="next()">次の問題へ</button>`;
+ document.body.appendChild(a)
+}
+try{score=JSON.parse(localStorage.getItem('drillScore'))||score}catch(e){}
+render();
+</script>
+</body>
+</html>
